@@ -47,19 +47,11 @@ else:
 PY
 
 echo "4/5 Skills de Claude Code"
-if command -v gh >/dev/null && gh auth status >/dev/null 2>&1; then
-  mkdir -p "$HOME/.claude/skills"
-  while read -r skill; do
-    [ -n "$skill" ] || continue
-    if [ -d "$HOME/.claude/skills/$skill/.git" ]; then git -C "$HOME/.claude/skills/$skill" pull -q --ff-only && echo "   $skill actualizada"
-    elif [ -e "$HOME/.claude/skills/$skill" ]; then echo "   $skill ya existe y no es un clon; no la toqué"
-    elif gh repo clone "Phiripp/$skill" "$HOME/.claude/skills/$skill" -- -q 2>/dev/null; then echo "   $skill instalada"
-    else echo "   $skill: sin acceso al repo; me la salté"
-    fi
-  done < "$REPO/claude/skills.txt"
-else
-  echo "   gh no está instalado o sin sesión (gh auth login); me salté las skills"
+SKILLS="$HOME/Desktop/phiripp-skills"
+if [ -d "$SKILLS/.git" ]; then git -C "$SKILLS" pull -q --ff-only || echo "   no pude actualizar $SKILLS"
+elif command -v git >/dev/null; then git clone -q https://github.com/Phiripp/phiripp-skills.git "$SKILLS" || echo "   no pude clonar phiripp-skills"
 fi
+if [ -x "$SKILLS/install.sh" ]; then "$SKILLS/install.sh" | sed 's/^/   /'; else echo "   me salté las skills"; fi
 
 echo "5/5 fastfetch"
 if [ -e "$HOME/.config/fastfetch/config.jsonc" ]; then echo "   ya tienes config.jsonc; no la toqué (la del repo está en fastfetch/)"

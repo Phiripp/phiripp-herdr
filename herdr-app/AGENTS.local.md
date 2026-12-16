@@ -77,8 +77,8 @@
     "Resolve with agent" y "Fix" abren una pestaña `claude` con `tab.new {folder, argv, task}`;
     el prompt le pide al agente preguntar antes de hacer push o responder en GitHub. Los clones
     locales se buscan bajo ~/Desktop (4 niveles).
-  - Skills del usuario clonadas en `~/.claude/skills/`: claude-delegate, pr-review, pr-maker,
-    commiteador, commit-review (repos privados Phiripp/*; `git pull` en cada una para actualizar).
+  - Skills del usuario: repo `~/Desktop/phiripp-skills` (Phiripp/phiripp-skills), enlazadas en
+    `~/.claude/skills/` por su `install.sh`; `git pull` ahí las actualiza todas.
 - 2026-12-16 (más tarde): pestañas del sidebar derecho = files, changes, git, system. `git` es una
   columna con el stack anidado `git-body` (prs, ci, graph) y `panel-tabs` como cabecera con
   `props.stack`. `github-panel` usa `props.path` (pares [stack, hijo]) para saber si está a la

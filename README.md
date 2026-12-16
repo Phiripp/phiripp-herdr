@@ -25,7 +25,7 @@ Para guardar cambios hechos en Herdr: `./sync.sh`, revisar y commitear.
 | Sidebar derecho (`cmd-alt-b`) | Files, Changes, Git (PRs, CI, Graph), System; abajo la tarjeta de Spotify |
 | Fondo | ELT en wireframe 3D (`backgrounds/elt-wire.py` lo genera) |
 | Atajos | `keys.json`; destacan `cmd-z` deshacer en el prompt, `cmd-i` siguiente agente en cola, `cmd-p` buscador |
-| Claude Code | status line que alimenta el widget de consumo; skills de `claude/skills.txt` |
+| Claude Code | status line que alimenta el widget de consumo; skills de [phiripp-skills](https://github.com/Phiripp/phiripp-skills) |
 | Terminal | banner de fastfetch que se adapta al ancho (`shell/fastfetch-banner.zsh`) |
 
 ## Mods
@@ -38,5 +38,4 @@ De terceros, con cambios locales: el layout y los mods `tokyo-*`, `git-graph` y 
 
 - El widget de consumo lee el token de Claude Code del llavero de macOS para consultar `api.anthropic.com`; nunca lo escribe ni lo renueva.
 - Solo macOS: los stats, Spotify y el llavero usan herramientas del sistema.
-- `claude/skills.txt` lista skills que viven en repos privados míos; si no eres yo, el instalador simplemente se las salta.
 - `herdr-app/AGENTS.local.md` es la bitácora de todo lo que se cambió y por qué; Herdr se la muestra a los agentes.
