@@ -1,0 +1,5 @@
+claude-delegate
+pr-review
+pr-maker
+commiteador
+commit-review

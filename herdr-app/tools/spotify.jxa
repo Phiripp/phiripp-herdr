@@ -1,0 +1,38 @@
+// Remote control for the Spotify desktop app, for Herdr's spotify-panel mod.
+// osascript -l JavaScript spotify.jxa <command> [value]  ->  the player's state as JSON.
+// Commands: state, toggle, next, previous, seek <seconds>, volume <0-100>, shuffle, repeat, open.
+ObjC.import("AppKit");
+const BUNDLE = "com.spotify.client";
+
+function running() {
+  return $.NSRunningApplication.runningApplicationsWithBundleIdentifier(BUNDLE).count > 0;
+}
+
+function state(app) {
+  const out = { running: true, state: String(app.playerState()), volume: Number(app.soundVolume()),
+    shuffle: Boolean(app.shuffling()), repeat: Boolean(app.repeating()), at: Date.now() };
+  try {
+    const t = app.currentTrack;
+    const id = t.id();
+    if (id) out.track = { id, title: t.name(), artist: t.artist(), album: t.album(), art: t.artworkUrl(),
+      duration: Number(t.duration()) / 1000, position: Number(app.playerPosition()) };
+  } catch (_) { /* open with nothing loaded */ }
+  return out;
+}
+
+function run(argv) {
+  const command = argv[0] || "state", value = Number(argv[1]);
+  // Only play/pause may start Spotify; nothing else opens it behind the user's back.
+  if (!running() && command !== "toggle") return JSON.stringify({ running: false });
+  const app = Application(BUNDLE);
+  if (command === "toggle") app.playpause();
+  else if (command === "next") app.nextTrack();
+  else if (command === "previous") app.previousTrack();
+  else if (command === "seek" && isFinite(value)) app.playerPosition = Math.max(0, value);
+  else if (command === "volume" && isFinite(value)) app.soundVolume = Math.max(0, Math.min(100, Math.round(value)));
+  else if (command === "shuffle") app.shuffling = !app.shuffling();
+  else if (command === "repeat") app.repeating = !app.repeating();
+  else if (command === "open") app.activate();
+  if (command !== "state") delay(0.15);
+  return JSON.stringify(state(app));
+}

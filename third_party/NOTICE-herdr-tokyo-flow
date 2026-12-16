@@ -1,0 +1,22 @@
+Tokyo Night Glass for Herdr
+Copyright 2026 AndyWang505
+
+This product is licensed under the Apache License, Version 2.0, and includes
+work from the projects below.
+
+mods/tokyo-picker is adapted from the picker mod shipped with Herdr Desktop
+(https://github.com/herdrdev/herdr-app), licensed under the Apache License,
+Version 2.0. Changes: restyled for this layout, program icons and pinned-space
+keys in the rows, key hints in the footer.
+
+mods/tokyo-toast follows the toast mod shipped with Herdr Desktop
+(https://github.com/herdrdev/herdr-app), licensed under the Apache License,
+Version 2.0, including its handling of the machine login message.
+
+mods/tokyo-sidebar was written for this layout. Its idea of a spaces tree with
+agents beneath was informed by Better Sidebar by Tawsif Aqib
+(https://github.com/munza/herdr-mods), licensed under the Apache License,
+Version 2.0.
+
+mods/tokyo-queue/bell-off.svg is the "bell-off" icon from Lucide
+(https://lucide.dev), licensed under the ISC License.
